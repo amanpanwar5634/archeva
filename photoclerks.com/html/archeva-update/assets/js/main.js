@@ -326,7 +326,27 @@
       }
     });
   }
+// Wait for the document to be fully loaded
+document.addEventListener('DOMContentLoaded', function () {
 
+  // Find all inner swiper instances
+  const innerSwipers = document.querySelectorAll('.swiper-inner');
+
+  // Loop through and initialize each one
+  innerSwipers.forEach(function (swiperElement) {
+    new Swiper(swiperElement, {
+      // Configuration for a simple, control-less slider
+      loop: true,
+      slidesPerView: 1,
+      grabCursor: true, // Shows a "grab" cursor on desktop
+      autoplay: {
+        delay: 1500,
+        disableOnInteraction: false,
+      },
+    });
+  });
+
+});
   /* ========================================
   Testimonials slider Js
 ======================================== */

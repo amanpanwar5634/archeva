@@ -4831,6 +4831,19 @@ input[type=number] {
   border-radius: 10px;
   height:400px;
   overflow: hidden;
+  position:relative;
+}
+
+.swiper-inner,
+.swiper-inner .swiper-wrapper,
+.swiper-inner .swiper-slide {
+  height: 100%; /* Make the inner slider fill the container */
+}
+
+.swiper-inner .card-img-fluid {
+  height: 100%;
+  width: 100%;
+  object-fit: cover; /* Ensures images fill the space without stretching */
 }
 .project-item__image .card-image-fluid {
   width: 100%;
@@ -4849,6 +4862,7 @@ input[type=number] {
   padding: 20px;
   width: calc(100% - 110px);
   transition: all 0.3s;
+    z-index: 1; /* ++ ADD THIS LINE to bring the content to the front ++ */
 }
 .project-item__content h4 {
   transition: all 0.3s;
@@ -4864,6 +4878,7 @@ input[type=number] {
   background-color: hsl(var(--orange));
   border-top-left-radius: 10px;
   transition: all 0.3s;
+   z-index: 1; 
 }
 .project-item__btn .project-btn {
   background-color: hsl(var(--base));
